@@ -1,12 +1,12 @@
 import { gerarPontosAbscissa, somaElementosMatriz } from './algebra-linear';
 import { limite } from './calculo-diferencial-integral';
 import { jurosCompostos, jurosSimples } from './financeira';
-import { aleatorio, exp, logaritmo, potencia, raizQuadrada } from './funcoes-algebricas';
+import { aleatorio, exp, fatorial, logaritmo, logaritmoBase10, logaritmoBase2, potencia, raizCubica, raizQuadrada } from './funcoes-algebricas';
 import { fun1, fun1R, fun2, fun2R, linspace, xVertice, yVertice } from './funcoes-primeiro-grau';
 import { areaCirculo, areaLosango, areaQuadrado, areaRetangulo, areaTrapezio, areaTriangulo, distanciaDoisPontos, pontoMedio } from './geometria-plana';
-import { aprox, arredondarParaBaixo, pontosAleatorios } from './miscelanea';
-import { arcoCosseno, arcoSeno, arcoTangente, cosseno, graus, pi, radiano, seno, tangente } from './trigonometria';
-import { comprimentoVetor, numeroOcorrencias } from './vetores';
+import { absoluto, aprox, arredondar, arredondarParaBaixo, arredondarParaCima, ehImpar, ehPar, pontosAleatorios, sinal } from './miscelanea';
+import { arcoCosseno, arcoSeno, arcoTangente, cosseno, cossenoHiperbolico, graus, pi, radiano, seno, senoHiperbolico, tangente, tangenteHiperbolica } from './trigonometria';
+import { comprimentoVetor, numeroOcorrencias, produto, somatorio } from './vetores';
 
 export const DeleguaModuloMatematica = {
     // Álgebra Linear
@@ -89,6 +89,34 @@ export const DeleguaModuloMatematica = {
     raizQuadrada: {
         tipoRetorno: 'número',
         funcao: raizQuadrada,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    raizCubica: {
+        tipoRetorno: 'número',
+        funcao: raizCubica,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    logaritmoBase2: {
+        tipoRetorno: 'número',
+        funcao: logaritmoBase2,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    logaritmoBase10: {
+        tipoRetorno: 'número',
+        funcao: logaritmoBase10,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    fatorial: {
+        tipoRetorno: 'número',
+        funcao: fatorial,
         argumentos: [
             { nome: 'valor', tipo: 'número' }
         ]
@@ -249,6 +277,48 @@ export const DeleguaModuloMatematica = {
             { nome: 'numeroPontos', tipo: 'número' }
         ]
     },
+    arredondar: {
+        tipoRetorno: 'número',
+        funcao: arredondar,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    arredondarParaCima: {
+        tipoRetorno: 'número',
+        funcao: arredondarParaCima,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    absoluto: {
+        tipoRetorno: 'número',
+        funcao: absoluto,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    sinal: {
+        tipoRetorno: 'número',
+        funcao: sinal,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    ehPar: {
+        tipoRetorno: 'logico',
+        funcao: ehPar,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    ehImpar: {
+        tipoRetorno: 'logico',
+        funcao: ehImpar,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
 
     // Trigonometria
     pi: {
@@ -312,6 +382,27 @@ export const DeleguaModuloMatematica = {
             { nome: 'valor', tipo: 'número' }
         ]
     },
+    senoHiperbolico: {
+        tipoRetorno: 'número',
+        funcao: senoHiperbolico,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    cossenoHiperbolico: {
+        tipoRetorno: 'número',
+        funcao: cossenoHiperbolico,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
+    tangenteHiperbolica: {
+        tipoRetorno: 'número',
+        funcao: tangenteHiperbolica,
+        argumentos: [
+            { nome: 'valor', tipo: 'número' }
+        ]
+    },
 
     // Vetores
     comprimentoVetor: {
@@ -327,6 +418,20 @@ export const DeleguaModuloMatematica = {
         argumentos: [
             { nome: 'vetor', tipo: 'vetor' },
             { nome: 'valor', tipo: 'qualquer' }
+        ]
+    },
+    somatorio: {
+        tipoRetorno: 'número',
+        funcao: somatorio,
+        argumentos: [
+            { nome: 'vetor', tipo: 'vetor' }
+        ]
+    },
+    produto: {
+        tipoRetorno: 'número',
+        funcao: produto,
+        argumentos: [
+            { nome: 'vetor', tipo: 'vetor' }
         ]
     }
 }

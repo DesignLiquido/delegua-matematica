@@ -1,4 +1,5 @@
 import { MatematicaErroEmTempoDeExecucao } from "./excecoes";
+import { validarNumero } from "./validacoes";
 
 /**
  * Constante pi.
@@ -144,4 +145,40 @@ export function radiano(_: any, angulo: number): number {
   }
 
   return angulo * (Math.PI / 180);
+}
+
+/**
+ * Calcula o seno hiperbólico de um número.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número.
+ * @returns O seno hiperbólico.
+ */
+export function senoHiperbolico(_: any, valor: number): number {
+  validarNumero(valor, "senoHiperbolico");
+
+  return Math.sinh(valor);
+}
+
+/**
+ * Calcula o cosseno hiperbólico de um número.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número.
+ * @returns O cosseno hiperbólico.
+ */
+export function cossenoHiperbolico(_: any, valor: number): number {
+  validarNumero(valor, "cossenoHiperbolico");
+
+  return Math.cosh(valor);
+}
+
+/**
+ * Calcula a tangente hiperbólica de um número.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número.
+ * @returns A tangente hiperbólica.
+ */
+export function tangenteHiperbolica(_: any, valor: number): number {
+  validarNumero(valor, "tangenteHiperbolica");
+
+  return Math.tanh(valor);
 }

@@ -1,3 +1,5 @@
+import { validarInteiro, validarNumero } from "./validacoes";
+
 /**
  * Aproximação de valores.
  * @param {any} _ O visitante da instrução, normalmente um interpretador.
@@ -58,4 +60,76 @@ export function pontosAleatorios(_: any, numeroPontos: number): any {
  */
 export function arredondarParaBaixo(_: any, valor: number): number {
   return Math.floor(valor);
+}
+
+/**
+ * Arredonda um número para o inteiro mais próximo.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor O valor a ser arredondado.
+ * @returns O inteiro mais próximo.
+ */
+export function arredondar(_: any, valor: number): number {
+  validarNumero(valor, "arredondar");
+
+  return Math.round(valor);
+}
+
+/**
+ * Arredonda o número passado por parâmetro para cima.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor O valor a ser arredondado.
+ * @returns O menor inteiro maior ou igual ao valor.
+ */
+export function arredondarParaCima(_: any, valor: number): number {
+  validarNumero(valor, "arredondarParaCima");
+
+  return Math.ceil(valor);
+}
+
+/**
+ * Calcula o valor absoluto de um número.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número.
+ * @returns O valor absoluto (sem sinal).
+ */
+export function absoluto(_: any, valor: number): number {
+  validarNumero(valor, "absoluto");
+
+  return Math.abs(valor);
+}
+
+/**
+ * Obtém o sinal de um número.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número.
+ * @returns -1 se negativo, 0 se zero, 1 se positivo.
+ */
+export function sinal(_: any, valor: number): number {
+  validarNumero(valor, "sinal");
+
+  return Math.sign(valor);
+}
+
+/**
+ * Verifica se um número inteiro é par.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número inteiro.
+ * @returns Verdadeiro se o número for par.
+ */
+export function ehPar(_: any, valor: number): boolean {
+  validarInteiro(valor, "ehPar");
+
+  return valor % 2 === 0;
+}
+
+/**
+ * Verifica se um número inteiro é ímpar.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number} valor Um número inteiro.
+ * @returns Verdadeiro se o número for ímpar.
+ */
+export function ehImpar(_: any, valor: number): boolean {
+  validarInteiro(valor, "ehImpar");
+
+  return valor % 2 !== 0;
 }

@@ -1,3 +1,5 @@
+import { validarVetorNumerico } from "./validacoes";
+
 /**
  * Retorna o comprimento de um vetor.
  * @param {any} _ O visitante da instrução, normalmente um interpretador.
@@ -21,4 +23,28 @@ export function numeroOcorrencias(
   valor: number
 ): number {
   return vetor.filter((v) => v === valor).length;
+}
+
+/**
+ * Calcula a soma de todos os elementos de um vetor.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number[]} vetor Um vetor de números.
+ * @returns A soma de todos os elementos.
+ */
+export function somatorio(_: any, vetor: Array<number>): number {
+  validarVetorNumerico(vetor, "somatorio");
+
+  return vetor.reduce((acumulador, atual) => acumulador + atual, 0);
+}
+
+/**
+ * Calcula o produto de todos os elementos de um vetor.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {number[]} vetor Um vetor de números.
+ * @returns O produto de todos os elementos.
+ */
+export function produto(_: any, vetor: Array<number>): number {
+  validarVetorNumerico(vetor, "produto");
+
+  return vetor.reduce((acumulador, atual) => acumulador * atual, 1);
 }

@@ -139,6 +139,16 @@ export const DeleguaModuloMatematica = {
             { nome: 'b', tipo: 'número' }
         ]
     },
+    // Mesmo membro com o nome usado na realização llvm.
+    fun1r: {
+        tipoRetorno: 'número',
+        funcao: fun1R,
+        argumentos: [
+            { nome: 'a', tipo: 'número' },
+            { nome: 'b', tipo: 'número' }
+        ],
+        documentacao: 'Raiz da função de primeiro grau `a·x + b`.'
+    },
     fun2: {
         tipoRetorno: 'vetor',
         funcao: fun2,

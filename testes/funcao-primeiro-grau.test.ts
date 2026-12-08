@@ -53,3 +53,11 @@ describe("yVertice", () => {
     expect(yVertice(undefined, 10, 5, 3)).toEqual(237.5);
   });
 });
+
+describe("fun1r", () => {
+  it("é o mesmo membro que fun1R, com o nome da realização llvm", () => {
+    const { DeleguaModuloMatematica } = require("../fontes/delegua-modulo");
+    expect(DeleguaModuloMatematica.fun1r.funcao).toBe(fun1R);
+    expect(DeleguaModuloMatematica.fun1r.funcao(undefined, 2, -4)).toBe(2);
+  });
+});

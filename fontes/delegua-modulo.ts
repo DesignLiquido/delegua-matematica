@@ -139,6 +139,16 @@ export const DeleguaModuloMatematica = {
             { nome: 'b', tipo: 'número' }
         ]
     },
+    // Mesmo membro com o nome usado na realização llvm.
+    fun1r: {
+        tipoRetorno: 'número',
+        funcao: fun1R,
+        argumentos: [
+            { nome: 'a', tipo: 'número' },
+            { nome: 'b', tipo: 'número' }
+        ],
+        documentacao: 'Raiz da função de primeiro grau `a·x + b`.'
+    },
     fun2: {
         tipoRetorno: 'vetor',
         funcao: fun2,
@@ -256,11 +266,13 @@ export const DeleguaModuloMatematica = {
 
     // Miscelânea
     aprox: {
+        // No node, `x` também pode ser um vetor, e o resultado, o vetor arredondado.
         tipoRetorno: 'qualquer',
+        tipoRetornoPublicado: 'número',
         funcao: aprox,
         argumentos: [
-            { nome: 'x', tipo: 'qualquer' },
-            { nome: 'casasDecimais', tipo: 'número' }
+            { nome: 'x', tipo: 'qualquer', tipoPublicado: 'número' },
+            { nome: 'casasDecimais', tipo: 'inteiro' }
         ]
     },
     arredondarParaBaixo: {

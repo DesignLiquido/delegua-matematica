@@ -11,14 +11,25 @@ describe("aprox", () => {
     expect(() => aprox(undefined, null)).toThrow();
   });
 
-  it("arredonda um número", () => {
-    expect(aprox(undefined, 2.9999999999, 0)).toBe("3");
+  it("arredonda um número, retornando um número como a realização llvm", () => {
+    expect(aprox(undefined, 2.9999999999, 0)).toBe(3);
+    expect(aprox(undefined, Math.PI, 2)).toBe(3.14);
+    expect(aprox(undefined, 2.5, 0)).toBe(3);
+    expect(aprox(undefined, -2.5, 0)).toBe(-3);
+    expect(aprox(undefined, 1234.5678, null as any)).toBe(1234.57);
+  });
+
+  it("ainda arredonda vetores", () => {
+    expect(aprox(undefined, [1.234, 5.678], 1)).toEqual([1.2, 5.7]);
+    expect(aprox(undefined, [[1.234], [5.678]], 2)).toEqual([[1.23], [5.68]]);
   });
 });
 
 describe("pontosAleatorios", () => {
   it("vetor de pontos aleatórios", () => {
-    expect(pontosAleatorios(undefined, 10));
+    const pontos = pontosAleatorios(undefined, 10);
+    expect(pontos).toHaveLength(10);
+    for (const ponto of pontos) expect(typeof ponto).toBe("number");
   });
 });
 

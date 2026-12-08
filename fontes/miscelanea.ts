@@ -1,11 +1,21 @@
 import { validarInteiro, validarNumero } from "./validacoes";
 
 /**
+ * Arredondamento como o da realização llvm: `round(x * 10^casas) / 10^casas`, com metades
+ * arredondadas para longe do zero.
+ */
+function arredondarCasas(x: number, casasDecimais: number): number {
+  const fator = Math.pow(10, casasDecimais);
+  const escalado = x * fator;
+  return (Math.sign(escalado) * Math.round(Math.abs(escalado))) / fator;
+}
+
+/**
  * Aproximação de valores.
  * @param {any} _ O visitante da instrução, normalmente um interpretador.
- * @param {number} x Um valor a ser arredondado.
- * @param {number} casasDecimais O número de casas decimais.
- * @returns O arredondamento do valor.
+ * @param {number} x Um valor a ser arredondado. No node, também aceita vetores de uma ou duas dimensões.
+ * @param {number} casasDecimais O número de casas decimais (2, se omitido).
+ * @returns O arredondamento do valor: um número, como na realização llvm, ou o vetor arredondado.
  */
 export function aprox(_: any, x: any, casasDecimais?: number): any {
   if (casasDecimais == undefined) {
@@ -13,13 +23,13 @@ export function aprox(_: any, x: any, casasDecimais?: number): any {
   }
   
   if (typeof x == "number") {
-    return x.toFixed(casasDecimais);
+    return arredondarCasas(x, casasDecimais);
   }
 
   if (x[0].length == undefined) {
     // Vetor de 1 dimensão
     for (let i = 0; i < x.length; i++) {
-      x[i] = parseFloat(x[i].toFixed(casasDecimais));
+      x[i] = arredondarCasas(x[i], casasDecimais);
     }
     return x;
   }
@@ -27,7 +37,7 @@ export function aprox(_: any, x: any, casasDecimais?: number): any {
   for (let i = 0; i < x.length; i++) {
     // Vetor de 2 dimensões
     for (let j = 0; j < x[0].length; j++) {
-      x[i][j] = parseFloat(x[i][j].toFixed(casasDecimais));
+      x[i][j] = arredondarCasas(x[i][j], casasDecimais);
     }
   }
 
@@ -48,7 +58,7 @@ export function pontosAleatorios(_: any, numeroPontos: number): any {
     x[i] = ex + x[i - 1] + Math.random() * 2 - 1;
   }
 
-  return aprox(x, 2);
+  return aprox(_, x, 2);
 }
 
 //

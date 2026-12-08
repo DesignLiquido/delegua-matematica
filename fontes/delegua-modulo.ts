@@ -266,11 +266,13 @@ export const DeleguaModuloMatematica = {
 
     // Miscelânea
     aprox: {
+        // No node, `x` também pode ser um vetor, e o resultado, o vetor arredondado.
         tipoRetorno: 'qualquer',
+        tipoRetornoPublicado: 'número',
         funcao: aprox,
         argumentos: [
-            { nome: 'x', tipo: 'qualquer' },
-            { nome: 'casasDecimais', tipo: 'número' }
+            { nome: 'x', tipo: 'qualquer', tipoPublicado: 'número' },
+            { nome: 'casasDecimais', tipo: 'inteiro' }
         ]
     },
     arredondarParaBaixo: {
